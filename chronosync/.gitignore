@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.pt
+*.pth
+*.ckpt
+checkpoints*/
+lightning_logs/
+results/

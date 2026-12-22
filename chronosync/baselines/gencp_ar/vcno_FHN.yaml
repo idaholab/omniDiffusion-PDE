@@ -1,0 +1,78 @@
+# Train V (inhibitor) conditioned on U (activator) — FitzHugh-Nagumo
+exp_name: "CNO_fhn_data_structure"
+gpu: 0
+seed: 0
+results_path: "./results/"
+ 
+# data
+dataset_name: "fhn_data"
+dataset_path: "FHN_dataset_uv_cond_train.pt"  # update to actual .pt path
+num_workers: 4
+normalizer: "identity"
+split_frac: 0.8
+ 
+# model
+stage: "structure"   # predicts V (inhibitor)
+model_name: "CNO"
+ 
+use_torchcfm: True
+use_diffusion: False
+use_surrogate: False
+ 
+is_resume: False
+checkpoint_path: None
+input_size: [128, 1]
+in_size: 128
+in_dim: 2       # channels: [U, V]
+out_dim: 1      # predicts V only
+in_channels: 2
+out_channels: 1
+depth: 4
+channel_multiplier: 32
+
+# Neck attention over each PDE block
+spatial_attention: "dense"       # none, dense, or transolver
+temporal_attention: "dense"      # none or dense
+spatial_attention_stages:
+  ["encoder_1", "encoder_2", "encoder_3", "neck",
+   "decoder_0", "decoder_1", "decoder_2"]
+temporal_attention_stages:
+  ["encoder_3", "neck", "decoder_0"]
+attention_heads: 4
+attention_dim_head: 32
+attention_max_tokens: 32768
+temporal_attention_max_tokens: 8388608
+transolver_num_slices: 128
+transolver_slice_dim: 64
+ 
+# training
+# GenCP: full [U,V] future endpoint flows from Gaussian reference noise;
+# previous target W-block is supplied separately as AR history.
+is_use_tb: True
+x0_is_use_noise: True
+test_interval: 2500
+max_validation_batches: 20
+train_batch_size: 32
+test_batch_size: 32
+gradient_accumulation_steps: 1
+
+input_step: 16 # 10
+output_step: 16 # 10
+stride: 1
+num_delta_t: 0
+ 
+lr: 0.0003
+sigma: 0.0
+ 
+train_mode: "iteration"
+total_iterations: 50000
+epochs: 500
+ 
+scheduler: "cosine"
+T_max: 50000
+step_size: 50
+gamma: 0.5
+
+num_sampling_steps: 10
+ 
+save_figs_path: "./visualization_results"

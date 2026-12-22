@@ -1,0 +1,78 @@
+# Burgers U|V conditional GenCP-AR, W=48
+exp_name: "CNO_burgers_data_fluid_GenCP_AR_W48"
+gpu: 0
+seed: 0
+results_path: "./results/"
+
+# data
+dataset_name: "burgers_data"
+dataset_path: "burger_dataset_uv_cond_train.pt"
+num_workers: 4
+normalizer: "identity"
+split_frac: 0.8
+
+# model
+stage: "fluid"
+model_name: "CNO"
+use_torchcfm: True
+use_diffusion: False
+use_surrogate: False
+is_resume: False
+checkpoint_path: None
+
+# Use Accelerator so gradient_accumulation_steps is active.
+use_accelerator: True
+
+# 1D space X=256 represented as H=X, W_dummy=1
+input_size: [256, 1]
+in_size: 256
+in_dim: 2
+out_dim: 1
+in_channels: 2
+out_channels: 1
+depth: 4
+channel_multiplier: 32
+
+# Attention
+spatial_attention: "transolver"
+temporal_attention: "dense"
+spatial_attention_stages:
+  ["encoder_1", "encoder_2", "encoder_3", "neck",
+   "decoder_0", "decoder_1", "decoder_2"]
+temporal_attention_stages:
+  ["encoder_3", "neck", "decoder_0"]
+attention_heads: 4
+attention_dim_head: 32
+attention_max_tokens: 32768
+temporal_attention_max_tokens: 8388608
+transolver_num_slices: 128
+transolver_slice_dim: 64
+
+# training
+is_use_tb: True
+x0_is_use_noise: True
+test_interval: 500
+max_validation_batches: 20
+train_batch_size: 8
+test_batch_size: 8
+gradient_accumulation_steps: 4
+
+# AR block
+input_step: 48
+output_step: 48
+stride: 1
+num_delta_t: 0
+
+lr: 0.0003
+sigma: 0.0
+
+train_mode: "iteration"
+# In the updated train.py this means 50,000 optimizer updates.
+total_iterations: 50000
+epochs: 500
+scheduler: "cosine"
+T_max: 50000
+step_size: 50
+gamma: 0.5
+num_sampling_steps: 10
+save_figs_path: "./visualization_results"

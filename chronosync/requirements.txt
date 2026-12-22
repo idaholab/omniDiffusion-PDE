@@ -1,0 +1,10 @@
+# Core (ChronoSync, ERDM-Joint, M2PDE/M2PDE-AR, FNO-AR-Joint); tested with torch 2.8 and pytorch_lightning 2.6
+torch>=2.1
+pytorch_lightning>=2.0
+numpy
+
+# GenCP-AR baseline only (used together with the upstream GenCP repository)
+accelerate
+torchcfm
+tqdm
+pyyaml
