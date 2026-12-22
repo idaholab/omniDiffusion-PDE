@@ -15,5 +15,5 @@ Refer to: [`chronosync/`](chronosync/README.md)
 
 ### Developers
 
-Somayajulu L. N. Dhulipala (https://github.com/somu15)
+Somayajulu L. N. Dhulipala (GitHub: https://github.com/somu15 Email: som.dhulipala@inl.gov)
  
